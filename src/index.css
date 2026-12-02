@@ -84,7 +84,7 @@
 
   .m-text-3 {
     font-family: var(--font-1);
-    font-size: clamp(44px, 7.8vw, 128px);
+    font-size: clamp(36px, 7.8vw, 128px);
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.05em;
@@ -306,6 +306,7 @@
     min-height: 100svh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
   }
 
   .nav-wrap {
@@ -385,7 +386,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 100px var(--space-1) 36px;
+    padding: 96px var(--space-1) 36px;
+    overflow-y: auto;
   }
 
   .mobile-drawer__nav {
@@ -514,6 +516,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
+    animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero__title {
@@ -523,6 +526,35 @@
     font-size: clamp(68px, 19vw, 240px);
     line-height: 0.82;
     letter-spacing: -0.065em;
+    animation: heroRise 1s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes heroRise {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ink-word {
+    opacity: clamp(0.18, calc((var(--scroll-p, 0.5) * 1.6 - var(--word-i, 0) * 0.6) * 2.2), 1);
+    transition: opacity 0.12s linear;
   }
 
   /* 3D Liquid Purple Orb */
@@ -708,6 +740,22 @@
     background: var(--color-1);
     color: var(--color-2);
     padding: var(--space-2) var(--space-1);
+    clip-path: inset(
+      0
+      calc((1 - min(var(--scroll-p, 1) * 3.5, 1)) * 26px)
+      round
+      calc((1 - min(var(--scroll-p, 1) * 3.5, 1)) * 28px)
+    );
+  }
+
+  .work-card:hover .art-frame__wave--a {
+    transform: rotate(-6deg) scale(1.06);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .work-card:hover .art-frame__wave--b {
+    transform: rotate(22deg) scale(1.06);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .work-grid {
@@ -841,6 +889,16 @@
     box-shadow: var(--shadow-1);
   }
 
+  @media (min-width: 901px) {
+    .service-card--sticky {
+      position: sticky;
+      top: calc(84px + var(--card-i, 0) * 20px);
+      transform-origin: top center;
+      transform: scale(calc(1 - max(var(--scroll-p, 0.5) - 0.58, 0) * 0.14));
+      transition: transform 0.12s linear;
+    }
+  }
+
   .service-card__num {
     display: inline-block;
     color: var(--color-3);
@@ -890,6 +948,8 @@
   .method-orbit__svg {
     width: 100%;
     height: auto;
+    transform: rotate(calc(var(--scroll-p, 0) * 270deg));
+    transition: transform 0.08s linear;
   }
 
   .method-orbit__center {
@@ -905,6 +965,12 @@
   .method-step {
     padding: 28px 0;
     border-top: 1px solid color-mix(in srgb, var(--color-1) 14%, transparent);
+    opacity: 0.26;
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .method-step.is-visible {
+    opacity: 1;
   }
 
   .method-step:last-child {
@@ -1079,6 +1145,21 @@
     border-radius: var(--radius-1);
   }
 
+  .journal-preview__art--wipe {
+    animation: circleWipe 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes circleWipe {
+    from {
+      clip-path: circle(12% at 50% 50%);
+      opacity: 0.55;
+    }
+    to {
+      clip-path: circle(100% at 50% 50%);
+      opacity: 1;
+    }
+  }
+
   .journal-preview__caption {
     margin-top: 18px;
   }
@@ -1131,6 +1212,15 @@
   .contact-band__heading {
     font-size: clamp(54px, 11vw, 170px);
     margin-bottom: clamp(40px, 6vh, 72px);
+    transform-origin: left center;
+  }
+
+  .contact-band__heading[data-reveal] {
+    transform: translateY(20px) scale(0.9);
+  }
+
+  .contact-band__heading[data-reveal].is-visible {
+    transform: translateY(0) scale(1);
   }
 
   .contact-band__dot {
@@ -1249,6 +1339,15 @@
     line-height: 0.84;
   }
 
+  .footer__bye .orb--footer {
+    transform: scale(0.65);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .footer__bye.is-visible .orb--footer {
+    transform: scale(1);
+  }
+
   .footer__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr) 1.6fr;
@@ -1326,6 +1425,7 @@
 
     .stats-grid {
       grid-template-columns: 1fr 1fr;
+      gap: 18px;
     }
 
     .method-orbit,
@@ -1333,9 +1433,93 @@
       position: static;
     }
 
+    .method-orbit {
+      margin-inline: auto;
+      max-width: 240px;
+    }
+
     .exp-item {
       grid-template-columns: 1fr;
       gap: 6px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body {
+      font-size: 16px;
+    }
+
+    .nav-brand {
+      gap: 8px;
+      padding: 7px 14px;
+      font-size: 19px;
+    }
+
+    .nav-brand__logo {
+      height: 19px;
+    }
+
+    .hero {
+      min-height: 82svh;
+      padding-top: 96px;
+      gap: 36px;
+    }
+
+    .hero__title {
+      font-size: clamp(54px, 16.5vw, 104px);
+    }
+
+    .orb--hero {
+      width: clamp(52px, 14.5vw, 90px);
+      height: clamp(52px, 14.5vw, 90px);
+    }
+
+    .work-card {
+      aspect-ratio: auto;
+      min-height: 310px;
+      border-radius: 22px;
+    }
+
+    .work-card__art {
+      position: absolute;
+      inset: 0;
+    }
+
+    .work-card__overlay {
+      position: relative;
+      min-height: 310px;
+      padding: 88px 20px 22px;
+    }
+
+    .m-surface,
+    .work-detail-card,
+    .contact-card,
+    .journal-preview__art {
+      border-radius: 22px;
+    }
+
+    .m-badge {
+      white-space: normal;
+      text-align: left;
+    }
+
+    .work-detail-card__meta {
+      flex-wrap: wrap;
+    }
+
+    .contact-band__email {
+      font-size: clamp(19px, 5.4vw, 26px);
+    }
+
+    .contact-band__months li {
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 8px;
+    }
+
+    .contact-card__submit {
+      width: 100%;
+      justify-content: center;
     }
   }
 

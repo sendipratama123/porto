@@ -17,8 +17,13 @@ export function ServicesPage() {
 
       <section className="page-section page-section--dark">
         <div className="surface-stack">
-          {SERVICES.map((service) => (
-            <article key={service.num} className="m-surface service-card">
+          {SERVICES.map((service, idx) => (
+            <article
+              key={service.num}
+              className="m-surface service-card service-card--sticky"
+              style={{ '--card-i': idx }}
+              data-scroll-progress
+            >
               <div className="service-card__copy">
                 <span className="m-text-6 service-card__num">{service.num}</span>
                 <h2 className="m-text-4">{service.title}</h2>

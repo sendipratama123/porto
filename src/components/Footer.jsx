@@ -18,9 +18,9 @@ export function Footer() {
   }
 
   return (
-    <footer id="footer" className="footer">
+    <footer id="footer" className="footer" data-scroll-progress>
       <div className="footer__hero">
-        <div className="m-text-2 footer__bye">
+        <div className="m-text-2 footer__bye" data-reveal>
           <span>Bye</span>
           <Orb size="footer" />
         </div>

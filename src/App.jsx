@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
+import { useScrollAnimations } from './hooks/useScrollAnimations'
 import { AboutPage } from './pages/AboutPage'
 import { ApproachPage } from './pages/ApproachPage'
 import { ContactPage } from './pages/ContactPage'
@@ -22,6 +23,7 @@ const PAGE_TITLES = {
 
 function AppContent() {
   const { path } = useRouter()
+  useScrollAnimations(path)
 
   useEffect(() => {
     document.title = PAGE_TITLES[path] || PAGE_TITLES['/']

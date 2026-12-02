@@ -14,7 +14,7 @@ export function ApproachPage() {
         </p>
       </section>
 
-      <section className="page-section page-section--light">
+      <section className="page-section page-section--light method-band" data-scroll-progress>
         <div className="method-layout">
           <div className="method-orbit" aria-hidden="true">
             <svg viewBox="0 0 320 320" className="method-orbit__svg">
@@ -46,7 +46,7 @@ export function ApproachPage() {
 
           <ol className="method-steps">
             {STEPS.map((step) => (
-              <li key={step.num} className="method-step">
+              <li key={step.num} className="method-step" data-reveal>
                 <span className="m-text-6 method-step__meta">
                   {step.num} / {step.time}
                 </span>

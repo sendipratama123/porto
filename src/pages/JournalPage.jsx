@@ -23,9 +23,10 @@ export function JournalPage() {
         <div className="journal-layout">
           <div className="journal-preview">
             <VisualArt
+              key={activePost.id}
               palette={activePost.palette}
               badge={`${activePost.kind} · ${activePost.date}`}
-              className="journal-preview__art"
+              className="journal-preview__art journal-preview__art--wipe"
             />
             <div className="journal-preview__caption">
               <h2 className="m-text-7">{activePost.title}</h2>

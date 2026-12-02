@@ -36,8 +36,8 @@ export function HomePage() {
         </h1>
       </section>
 
-      <section className="statement">
-        <h2 className="statement__heading">
+      <section className="statement" data-scroll-progress>
+        <h2 className="statement__heading" data-reveal>
           <span>{PROFILE.statementTitle[0]}</span>
           <span>
             {PROFILE.statementTitle[1]}
@@ -46,8 +46,18 @@ export function HomePage() {
         </h2>
 
         <div className="statement__grid">
-          <p className="statement__body">{PROFILE.statementBody}</p>
-          <nav className="statement__index" aria-label="Jelajahi halaman">
+          <p className="statement__body">
+            {PROFILE.statementBody.split(' ').map((word, idx, arr) => (
+              <span
+                key={idx}
+                className="ink-word"
+                style={{ '--word-i': (idx / arr.length).toFixed(3) }}
+              >
+                {word}{' '}
+              </span>
+            ))}
+          </p>
+          <nav className="statement__index" aria-label="Jelajahi halaman" data-reveal>
             <span className="m-text-6 statement__index-label">Jelajahi halaman</span>
             <ul>
               {PAGE_INDEX.map((item) => (
@@ -63,8 +73,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="work-band">
-        <div className="section-head">
+      <section className="work-band" data-scroll-progress>
+        <div className="section-head" data-reveal>
           <h2 className="m-text-3">
             Karya pilihan<span className="m-dot">.</span>
           </h2>
@@ -110,8 +120,13 @@ export function HomePage() {
         </div>
 
         <div className="surface-stack">
-          {SERVICES.slice(0, 4).map((service) => (
-            <article key={service.num} className="m-surface service-card">
+          {SERVICES.slice(0, 4).map((service, idx) => (
+            <article
+              key={service.num}
+              className="m-surface service-card service-card--sticky"
+              style={{ '--card-i': idx }}
+              data-scroll-progress
+            >
               <div className="service-card__copy">
                 <span className="m-text-6 service-card__num">{service.num}</span>
                 <h3 className="m-text-4">{service.title}</h3>
@@ -130,8 +145,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="method-band">
-        <div className="section-head section-head--light">
+      <section className="method-band" data-scroll-progress>
+        <div className="section-head section-head--light" data-reveal>
           <h2 className="m-text-3">
             Cara kerja<span className="m-dot">.</span>
           </h2>
@@ -177,7 +192,7 @@ export function HomePage() {
 
           <ol className="method-steps">
             {STEPS.map((step) => (
-              <li key={step.num} className="method-step">
+              <li key={step.num} className="method-step" data-reveal>
                 <span className="m-text-6 method-step__meta">
                   {step.num} / {step.time}
                 </span>

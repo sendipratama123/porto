@@ -35,9 +35,9 @@ export function ContactSection({ id = 'contact' }) {
   }
 
   return (
-    <section id={id} className="contact-band">
+    <section id={id} className="contact-band" data-scroll-progress>
       <div className="contact-band__inner">
-        <h2 className="m-text-2 contact-band__heading">
+        <h2 className="m-text-2 contact-band__heading" data-reveal>
           Mari bicara<span className="contact-band__dot">.</span>
         </h2>
 
