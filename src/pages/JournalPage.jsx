@@ -26,6 +26,9 @@ export function JournalPage() {
               key={activePost.id}
               palette={activePost.palette}
               badge={`${activePost.kind} · ${activePost.date}`}
+              image={activePost.image}
+              video={activePost.video}
+              alt={activePost.title}
               className="journal-preview__art journal-preview__art--wipe"
             />
             <div className="journal-preview__caption">

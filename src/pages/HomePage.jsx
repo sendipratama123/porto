@@ -96,7 +96,14 @@ export function HomePage() {
         <div className="work-grid">
           {WORKS.map((work) => (
             <Link key={work.id} to="/work" className="work-card">
-              <VisualArt palette={work.palette} badge={work.tag} className="work-card__art" />
+              <VisualArt
+                palette={work.palette}
+                badge={work.tag}
+                image={work.image}
+                video={work.video}
+                alt={work.title}
+                className="work-card__art"
+              />
               <div className="work-card__overlay">
                 <span className="m-text-6 work-card__year">{work.year}</span>
                 <h3 className="m-text-4">{work.title}</h3>
@@ -143,7 +150,13 @@ export function HomePage() {
                   ))}
                 </div>
               </div>
-              <VisualArt palette={service.palette} className="service-card__art" />
+              <VisualArt
+                palette={service.palette}
+                image={service.image}
+                video={service.video}
+                alt={service.title}
+                className="service-card__art"
+              />
             </article>
           ))}
         </div>

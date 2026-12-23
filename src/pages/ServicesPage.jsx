@@ -36,7 +36,13 @@ export function ServicesPage() {
                   ))}
                 </div>
               </div>
-              <VisualArt palette={service.palette} className="service-card__art" />
+              <VisualArt
+                palette={service.palette}
+                image={service.image}
+                video={service.video}
+                alt={service.title}
+                className="service-card__art"
+              />
             </article>
           ))}
         </div>

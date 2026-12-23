@@ -44,7 +44,14 @@ export function WorkPage() {
         <div className="work-detail-list">
           {filtered.map((work) => (
             <article key={work.id} className="work-detail-card">
-              <VisualArt palette={work.palette} badge={work.tag} className="work-detail-card__art" />
+              <VisualArt
+                palette={work.palette}
+                badge={work.tag}
+                image={work.image}
+                video={work.video}
+                alt={work.title}
+                className="work-detail-card__art"
+              />
               <div className="work-detail-card__body">
                 <div className="work-detail-card__meta m-text-6">
                   <span>{work.year}</span>

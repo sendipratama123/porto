@@ -47,12 +47,34 @@ export function FooterGlobe() {
   )
 }
 
-export function VisualArt({ palette = 'orb-violet', badge, className = '' }) {
+export function VisualArt({
+  palette = 'orb-violet',
+  badge,
+  image,
+  video,
+  alt = '',
+  className = '',
+}) {
   return (
     <div className={`art-frame ${palette} ${className}`}>
-      <div className="art-frame__glow" />
-      <div className="art-frame__wave art-frame__wave--a" />
-      <div className="art-frame__wave art-frame__wave--b" />
+      {video ? (
+        <video
+          className="art-frame__media"
+          src={video}
+          autoPlay
+          loop
+          muted
+          playsInline
+        />
+      ) : image ? (
+        <img className="art-frame__media" src={image} alt={alt} loading="lazy" />
+      ) : (
+        <>
+          <div className="art-frame__glow" />
+          <div className="art-frame__wave art-frame__wave--a" />
+          <div className="art-frame__wave art-frame__wave--b" />
+        </>
+      )}
       {badge && <span className="m-badge art-frame__badge">{badge}</span>}
     </div>
   )
