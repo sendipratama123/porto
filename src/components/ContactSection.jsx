@@ -49,10 +49,31 @@ export function ContactSection({ id = 'contact' }) {
 
             <a
               href={`mailto:${PROFILE.email}`}
-              className="m-text-4 contact-band__email"
+              className="contact-band__email"
             >
               {PROFILE.email}
             </a>
+
+            <div className="contact-band__reachout">
+              <a
+                href={PROFILE.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-reach-pill"
+              >
+                <span>WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={PROFILE.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-reach-pill"
+              >
+                <span>Instagram ({PROFILE.instagramHandle})</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
 
             <div className="contact-band__meta">
               <div>

@@ -1,5 +1,5 @@
 import { ContactSection } from '../components/ContactSection'
-import { Orb, VisualArt } from '../components/Orb'
+import { HeroGlobe, VisualArt } from '../components/Orb'
 import {
   PROFILE,
   SERVICES,
@@ -21,7 +21,7 @@ const PAGE_INDEX = [
 export function HomePage() {
   return (
     <>
-      <section className="hero">
+      <section id="hero" className="hero">
         <div className="hero__top">
           <p className="m-text-5 hero__intro">{PROFILE.headline}</p>
           <Link to="/work" className="m-link-2 hero__cta">
@@ -30,18 +30,22 @@ export function HomePage() {
           </Link>
         </div>
 
-        <h1 className="m-text-2 hero__title">
-          <span>Hello</span>
-          <Orb size="hero" />
+        <h1 className="m-text-2 hero__title" style={{ '--len': 5 }}>
+          <span className="hero__word">
+            <span className="hero__mask">
+              <span className="hero__glyphs">Hello</span>
+            </span>
+          </span>
+          <HeroGlobe />
         </h1>
       </section>
 
-      <section className="statement" data-scroll-progress>
-        <h2 className="statement__heading" data-reveal>
+      <section id="statement" className="statement" data-scroll-progress>
+        <h2 className="statement__heading">
           <span>{PROFILE.statementTitle[0]}</span>
           <span>
             {PROFILE.statementTitle[1]}
-            <span className="m-dot">.</span>
+            <span className="m-dot statement__dot">.</span>
           </span>
         </h2>
 

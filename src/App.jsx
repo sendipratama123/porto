@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import { AudioPlayer } from './components/AudioPlayer'
+import { CursorSparkles } from './components/CursorSparkles'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { useScrollAnimations } from './hooks/useScrollAnimations'
@@ -12,13 +14,13 @@ import { WorkPage } from './pages/WorkPage'
 import { RouterProvider, useRouter } from './router'
 
 const PAGE_TITLES = {
-  '/': 'Sendi Pratama — Desain, Video & Digital Marketing',
-  '/work': 'Karya — Sendi Pratama',
-  '/services': 'Layanan — Sendi Pratama',
-  '/approach': 'Proses & FAQ — Sendi Pratama',
-  '/about': 'Tentang — Sendi Pratama',
-  '/journal': 'Jurnal — Sendi Pratama',
-  '/contact': 'Mulai Proyek — Sendi Pratama',
+  '/': 'Porfolio Sendi Pratama',
+  '/work': 'Karya — Porfolio Sendi Pratama',
+  '/services': 'Layanan — Porfolio Sendi Pratama',
+  '/approach': 'Proses & FAQ — Porfolio Sendi Pratama',
+  '/about': 'Tentang — Porfolio Sendi Pratama',
+  '/journal': 'Jurnal — Porfolio Sendi Pratama',
+  '/contact': 'Mulai Proyek — Porfolio Sendi Pratama',
 }
 
 function AppContent() {
@@ -51,9 +53,12 @@ function AppContent() {
 
   return (
     <div className="site-shell">
+      <div className="scroll-progress-bar" aria-hidden="true" />
+      <CursorSparkles />
       <Navbar />
       <main id="main-content">{renderPage()}</main>
       <Footer />
+      <AudioPlayer />
     </div>
   )
 }

@@ -1,54 +1,47 @@
-import { useId } from 'react'
+const ORB_IMAGE_URL =
+  'https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?auto=format&fit=crop&w=600&h=600&q=80'
 
-export function Orb({ size = 'hero', className = '' }) {
-  const uid = useId().replace(/:/g, '')
-  const baseId = `orbBase-${uid}`
-  const ribbon1Id = `orbRibbon1-${uid}`
-  const ribbon2Id = `orbRibbon2-${uid}`
-
+export function HeroGlobe() {
   return (
-    <span className={`orb orb--${size} ${className}`} aria-hidden="true">
-      <span className="orb__ring">
-        <span className="orb__moon" />
+    <span className="hero__period" aria-hidden="true">
+      <span className="hero__stage">
+        <span className="hero__orbit">
+          <span className="hero__moon" />
+        </span>
+        <span className="hero__aperture">
+          <img
+            className="hero__img"
+            src={ORB_IMAGE_URL}
+            width="1200"
+            height="1200"
+            alt=""
+            fetchPriority="high"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none'
+            }}
+          />
+          <span className="hero__tint" />
+        </span>
       </span>
-      <span className="orb__sphere">
-        <svg viewBox="0 0 200 200" className="orb__svg">
-          <defs>
-            <radialGradient id={baseId} cx="35%" cy="30%" r="75%">
-              <stop offset="0%" stopColor="#c4a6ff" />
-              <stop offset="32%" stopColor="#7a42ff" />
-              <stop offset="72%" stopColor="#4114b8" />
-              <stop offset="100%" stopColor="#14063d" />
-            </radialGradient>
-            <linearGradient id={ribbon1Id} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#e7dbff" stopOpacity="0.85" />
-              <stop offset="50%" stopColor="#8d5cff" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#290b78" stopOpacity="0.9" />
-            </linearGradient>
-            <linearGradient id={ribbon2Id} x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#a77dff" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#19054a" stopOpacity="0.85" />
-            </linearGradient>
-          </defs>
-          <circle cx="100" cy="100" r="98" fill={`url(#${baseId})`} />
-          <path
-            d="M 20,85 C 55,20 140,20 180,75 C 145,115 65,125 20,85 Z"
-            fill={`url(#${ribbon1Id})`}
-          />
-          <path
-            d="M 15,125 C 70,80 135,145 185,110 C 160,175 60,185 15,125 Z"
-            fill={`url(#${ribbon2Id})`}
-          />
-          <ellipse
-            cx="72"
-            cy="55"
-            rx="38"
-            ry="18"
-            transform="rotate(-24 72 55)"
-            fill="#ffffff"
-            fillOpacity="0.16"
-          />
-        </svg>
+    </span>
+  )
+}
+
+export function FooterGlobe() {
+  return (
+    <span className="footer__period" aria-hidden="true">
+      <span className="footer__aperture">
+        <img
+          className="footer__img"
+          src={ORB_IMAGE_URL}
+          width="1200"
+          height="1200"
+          alt=""
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+        <span className="footer__tint" />
       </span>
     </span>
   )

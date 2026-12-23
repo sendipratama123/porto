@@ -5,11 +5,14 @@ export const PROFILE = {
   email: 'sendipratama.official@gmail.com',
   phone: '(+62) 878 27599 887',
   phoneHref: 'tel:+6287827599887',
-  linkedin: 'https://www.linkedin.com/in/sendi-pratama',
+  whatsapp: 'https://wa.me/6287827599887?text=Halo%20Sendi%2C%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20proyek%2Fkolaborasi.',
+  instagram: 'https://www.instagram.com/sendiprtmaa_?fqnt=b2IzM3FlZTFseXU3&utm_source=qr',
+  instagramHandle: '@sendiprtmaa_',
+  linkedin: 'https://www.linkedin.com/in/sendi-pratama?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
   portfolioUrl: 'https://bit.ly/portofolio-sendipratama',
   headline:
     'Lulusan Manajemen SDM UNNES (Cum Laude, IPK 3,83) & BNSP-certified HR Supervisor. Berpengalaman di sales people development (PT BNI), digital marketing (PT Unggul Bukit Kencana), dan brand activation (Indosat Ooredoo Hutchison).',
-  statementTitle: ['Menggabungkan analisis SDM', 'dan eksekusi kreatif.'],
+  statementTitle: ['Menggabungkan analisis SDM', 'dan eksekusi kreatif'],
   statementBody:
     'Berpengalaman memantau kesiapan, sertifikasi, dan pelatihan 600+ personel sales di PT BNI, sekaligus merancang kampanye digital, konten video, dan aktivasi brand yang menghasilkan pertumbuhan terukur di Indosat Ooredoo Hutchison dan PT Unggul Bukit Kencana.',
   aboutSummary:

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NAV_LINKS, PROFILE } from '../data/portfolio'
 import { Link } from '../router'
-import { Orb } from './Orb'
+import { FooterGlobe } from './Orb'
 
 export function Footer() {
   const [email, setEmail] = useState('')
@@ -20,10 +20,10 @@ export function Footer() {
   return (
     <footer id="footer" className="footer" data-scroll-progress>
       <div className="footer__hero">
-        <div className="m-text-2 footer__bye" data-reveal>
-          <span>Bye</span>
-          <Orb size="footer" />
-        </div>
+        <p className="m-text-2 footer__bye" style={{ '--len': 3 }} data-reveal>
+          <span className="footer__word">Bye</span>
+          <FooterGlobe />
+        </p>
       </div>
 
       <div className="footer__grid">
@@ -74,32 +74,32 @@ export function Footer() {
           <ul className="footer__list">
             <li>
               <a
+                href={PROFILE.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="m-link"
+              >
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a
+                href={PROFILE.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="m-link"
+              >
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="m-link"
               >
                 LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href={PROFILE.portfolioUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="m-link"
-              >
-                Portofolio Drive
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://github.com/sendipratama123"
-                target="_blank"
-                rel="noreferrer"
-                className="m-link"
-              >
-                GitHub
               </a>
             </li>
           </ul>
